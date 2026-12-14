@@ -130,6 +130,7 @@ public class BuildWorkDTO {
                 .podMemoryOverride(podMemoryOverride)
                 .debugEnabled(debugEnabled)
                 .buildConfigId(buildConfigurationId)
+                .environmentAttributes(environmentParameters)
                 .build();
     }
 
