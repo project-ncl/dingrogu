@@ -4,6 +4,7 @@ import static java.util.regex.Pattern.compile;
 
 import java.net.URI;
 import java.net.URISyntaxException;
+import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -96,18 +97,33 @@ public class GitUrlParser {
         GitUrlData gitData = new GitUrlData();
         gitData.setDomain(domain);
 
-        String[] pathParts = path.split("/");
+        // Normalize leading/trailing slashes so splitting does not yield empty segments
+        String normalizedPath = path;
+        if (normalizedPath.startsWith("/")) {
+            normalizedPath = normalizedPath.substring(1);
+        }
+        if (normalizedPath.endsWith("/")) {
+            normalizedPath = normalizedPath.substring(0, normalizedPath.length() - 1);
+        }
+
+        String[] pathParts = normalizedPath.split("/");
         int last = pathParts.length - 1;
         gitData.setRepository(
                 pathParts[last].endsWith(".git") ? pathParts[last].substring(0, pathParts[last].length() - 4)
                         : pathParts[last]);
 
-        int previousToLast = pathParts.length - 2;
+        // Everything before the repository is the organization (can contain nested subgroups,
+        // e.g. GitLab 'group/subgroup/...'). This is joined back with '/'.
+        int organizationEnd = last;
 
-        // If organization part is 'gerrit', ignore it since that git repository has no organization
+        // If the organization part right before the repository is 'gerrit', ignore it since that
+        // git repository has no organization
+        if (organizationEnd >= 1 && pathParts[organizationEnd - 1].equals("gerrit")) {
+            organizationEnd = organizationEnd - 1;
+        }
 
-        if (previousToLast >= 0 && !pathParts[previousToLast].equals("gerrit")) {
-            gitData.setOrganization(pathParts[previousToLast]);
+        if (organizationEnd >= 1) {
+            gitData.setOrganization(String.join("/", Arrays.copyOfRange(pathParts, 0, organizationEnd)));
         }
         return gitData;
     }

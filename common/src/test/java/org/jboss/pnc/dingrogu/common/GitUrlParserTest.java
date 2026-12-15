@@ -14,6 +14,14 @@ class GitUrlParserTest {
         String gitRepository2 = "https://github.com/project-ncl/dingrogu.git";
         assertThat(GitUrlParser.generateInternalGitRepoName(gitRepository2)).isEqualTo("project-ncl/dingrogu");
 
+        String gitRepository3 = "https://gitlab.cee.redhat.com/lightwell/lightwell-builds/github.com-apache-thrift";
+        assertThat(GitUrlParser.generateInternalGitRepoName(gitRepository3))
+                .isEqualTo("lightwell/lightwell-builds/github.com-apache-thrift");
+
+        String gitRepository4 = "https://gitlab.cee.redhat.com/lightwell/lightwell-builds/github.com-apache-thrift.git";
+        assertThat(GitUrlParser.generateInternalGitRepoName(gitRepository4))
+                .isEqualTo("lightwell/lightwell-builds/github.com-apache-thrift");
+
         String badGitRepository = "hellohub";
         assertThat(GitUrlParser.generateInternalGitRepoName(badGitRepository)).isNull();
     }
