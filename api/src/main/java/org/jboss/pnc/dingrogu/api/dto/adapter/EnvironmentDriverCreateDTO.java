@@ -1,7 +1,5 @@
 package org.jboss.pnc.dingrogu.api.dto.adapter;
 
-import java.util.Map;
-
 import lombok.Builder;
 import lombok.Data;
 import lombok.extern.jackson.Jacksonized;
@@ -17,5 +15,4 @@ public class EnvironmentDriverCreateDTO {
     String podMemoryOverride;
     boolean debugEnabled;
     String buildConfigId;
-    Map<String, String> environmentAttributes;
 }

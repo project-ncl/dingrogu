@@ -107,7 +107,6 @@ public class EnvironmentDriverCreateAdapter implements Adapter<EnvironmentDriver
                 .podMemoryOverride(dto.getPodMemoryOverride())
                 .allowSshDebug(dto.isDebugEnabled())
                 .buildConfigId(dto.getBuildConfigId())
-                .environmentAttributes(dto.getEnvironmentAttributes())
                 .sidecarEnabled(repositoryResponse.isSidecarEnabled())
                 .sidecarArchiveEnabled(repositoryResponse.isSidecarArchiveEnabled())
                 .completionCallback(callback)
