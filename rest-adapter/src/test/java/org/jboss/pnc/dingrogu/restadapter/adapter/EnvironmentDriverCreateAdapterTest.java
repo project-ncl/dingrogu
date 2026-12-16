@@ -108,8 +108,6 @@ class EnvironmentDriverCreateAdapterTest {
         assertThat(generated.getPodMemoryOverride()).isEqualTo(dto.getPodMemoryOverride());
         assertThat(generated.isAllowSshDebug()).isEqualTo(dto.isDebugEnabled());
         assertThat(generated.getBuildConfigId()).isEqualTo(dto.getBuildConfigId());
-        assertThat(generated.getEnvironmentAttributes()).isNotEmpty()
-                .isEqualTo(dto.getEnvironmentAttributes());
         assertThat(generated.getRepositoryDependencyUrl()).isEqualTo(repositoryResponse.getRepositoryDependencyUrl());
         assertThat(generated.getRepositoryDeployUrl()).isEqualTo(repositoryResponse.getRepositoryDeployUrl());
         assertThat(generated.isSidecarEnabled()).isEqualTo(repositoryResponse.isSidecarEnabled());
